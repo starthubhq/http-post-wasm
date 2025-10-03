@@ -1,0 +1,51 @@
+{
+  "name": "http-post-wasm",
+  "description": "HTTP POST request module for sending data to web APIs",
+  "version": "0.0.1",
+  "kind": "wasm",
+  "manifest_version": 1,
+  "repository": "github.com/starthubhq/http-post-wasm",
+  "license": "MIT",
+  "inputs": [
+    {
+      "name": "url",
+      "type": "string",
+      "required": true,
+      "description": "The URL to fetch data from"
+    },
+    {
+      "name": "headers",
+      "type": "HttpHeaders",
+      "required": false,
+      "description": "HTTP headers to send with the request"
+    },
+    {
+      "name": "body",
+      "type": "HttpBody",
+      "required": false,
+      "description": "Body to send with the request"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "body",
+      "type": "HttpResponse",
+      "required": true,
+      "description": "Response"
+    }
+  ],
+  "types": {
+    "HttpHeaders": {
+      "Content-Type": "string",
+      "Authorization": "string",
+      "User-Agent": "string",
+      "Accept": "string",
+      "X-API-Key": "string"
+    },
+    "HttpBody": "object",
+    "HttpResponse": {
+      "status": "number",
+      "body": "string"
+    }
+  }
+}
